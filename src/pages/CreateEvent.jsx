@@ -18,6 +18,38 @@ function CreateEvent() {
   const [errors, setErrors] = useState({});
   const [imageError, setImageError] = useState("");
 
+
+function celebrateEvent() {
+  confetti({
+    particleCount: 120,
+    spread: 100,
+    startVelocity: 45,
+    origin: { y: 0.6 },
+    colors: ["#E31B35", "#FF5266", "#6485FF", "#FFFFFF"],
+    zIndex: 9999,
+  });
+
+  setTimeout(() => {
+    confetti({
+      particleCount: 60,
+      angle: 60,
+      spread: 70,
+      origin: { x: 0 },
+      colors: ["#E31B35", "#6485FF", "#FFFFFF"],
+      zIndex: 9999,
+    });
+
+    confetti({
+      particleCount: 60,
+      angle: 120,
+      spread: 70,
+      origin: { x: 1 },
+      colors: ["#E31B35", "#6485FF", "#FFFFFF"],
+      zIndex: 9999,
+    });
+  }, 250);
+}
+
   function handleChange(e) {
     const { name, value } = e.target;
 
@@ -96,34 +128,6 @@ function CreateEvent() {
     return Object.keys(newErrors).length === 0;
   }
 
-  function celebrateEvent() {
-    confetti({
-      particleCount: 100,
-      spread: 75,
-      startVelocity: 35,
-      origin: { y: 0.65 },
-      colors: ["#E31B35", "#FF5266", "#6485FF", "#FFFFFF"],
-    });
-
-    setTimeout(() => {
-      confetti({
-        particleCount: 55,
-        spread: 110,
-        startVelocity: 25,
-        origin: { x: 0.2, y: 0.65 },
-        colors: ["#E31B35", "#FF5266", "#6485FF"],
-      });
-
-      confetti({
-        particleCount: 55,
-        spread: 110,
-        startVelocity: 25,
-        origin: { x: 0.8, y: 0.65 },
-        colors: ["#E31B35", "#FF5266", "#6485FF"],
-      });
-    }, 250);
-  }
-
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -145,20 +149,17 @@ function CreateEvent() {
         "evently-events",
         JSON.stringify([newEvent, ...savedEvents])
       );
+
+      celebrateEvent();
+
+      setTimeout(() => {
+        navigate("/");
+      }, 1500);
     } catch (error) {
       setErrors({
         form: "Unable to save your event. Please try again.",
       });
-      return;
     }
-
-    // Celebrate only after the event has been saved successfully.
-    celebrateEvent();
-
-    // Give the celebration a moment before returning home.
-    setTimeout(() => {
-      navigate("/");
-    }, 1500);
   }
 
   return (

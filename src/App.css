@@ -1388,3 +1388,116 @@
     animation: none;
   }
 }
+
+
+/* =====================================
+   EVENTLY CREATE BUTTON — GLITCH EFFECT
+===================================== */
+
+.create-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.create-button::before,
+.create-button::after {
+  content: "+ Create Event";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.create-button::before {
+  color: #6485FF;
+  z-index: 1;
+}
+
+.create-button::after {
+  color: #FF5266;
+  z-index: 2;
+}
+
+.create-button:hover::before {
+  animation: glitchBlue 0.35s steps(2, end) infinite;
+}
+
+.create-button:hover::after {
+  animation: glitchRed 0.35s steps(2, end) infinite;
+}
+
+.create-button:hover {
+  animation: buttonGlitch 0.4s ease-in-out;
+}
+
+@keyframes glitchBlue {
+  0% {
+    opacity: 0;
+    clip-path: inset(20% 0 65% 0);
+    transform: translateX(-3px);
+  }
+  30% {
+    opacity: 0.8;
+    clip-path: inset(40% 0 35% 0);
+    transform: translateX(3px);
+  }
+  60% {
+    opacity: 0.6;
+    clip-path: inset(75% 0 10% 0);
+    transform: translateX(-2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes glitchRed {
+  0% {
+    opacity: 0;
+    clip-path: inset(70% 0 10% 0);
+    transform: translateX(3px);
+  }
+  40% {
+    opacity: 0.7;
+    clip-path: inset(15% 0 65% 0);
+    transform: translateX(-3px);
+  }
+  75% {
+    opacity: 0.5;
+    clip-path: inset(45% 0 35% 0);
+    transform: translateX(2px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+}
+
+@keyframes buttonGlitch {
+  0%, 100% {
+    transform: translateY(-2px);
+  }
+  25% {
+    transform: translate(-1px, -2px);
+  }
+  50% {
+    transform: translate(1px, -2px);
+  }
+  75% {
+    transform: translate(-1px, -2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-button:hover,
+  .create-button:hover::before,
+  .create-button:hover::after {
+    animation: none;
+  }
+}

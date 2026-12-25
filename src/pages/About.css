@@ -1,3 +1,4 @@
+
 /* =========================
    ABOUT PAGE
 ========================= */
@@ -6,6 +7,7 @@
   width: 100%;
   overflow: hidden;
   color: var(--text);
+  background: #09090c;
 }
 
 /* =========================
@@ -13,32 +15,80 @@
 ========================= */
 
 .about-hero {
-  min-height: 570px;
+  min-height: 620px;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 100px 24px;
-  background-image: url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2200&q=90");
+  isolation: isolate;
+  overflow: hidden;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      #09090c 0%,
+      rgba(9, 9, 12, 0.35) 18%,
+      rgba(9, 9, 12, 0.28) 45%,
+      rgba(9, 9, 12, 0.72) 75%,
+      #09090c 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(9, 9, 12, 0.65),
+      transparent 30%,
+      transparent 70%,
+      rgba(9, 9, 12, 0.65)
+    ),
+    url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2200&q=90");
+
   background-size: cover;
   background-position: center;
 }
 
+/* Soft atmospheric glow around the photograph */
+.about-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at center,
+      transparent 5%,
+      rgba(9, 9, 12, 0.18) 55%,
+      rgba(9, 9, 12, 0.65) 100%
+    ),
+    radial-gradient(
+      ellipse at 18% 45%,
+      rgba(227, 27, 53, 0.16),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 82% 45%,
+      rgba(100, 133, 255, 0.15),
+      transparent 55%
+    );
+
+  backdrop-filter: saturate(65%);
+}
+
+/* Extra fading at the lower edge */
 .about-hero-overlay {
   position: absolute;
   inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
   background:
     linear-gradient(
-      90deg,
-      rgba(9, 9, 12, 0.95),
-      rgba(9, 9, 12, 0.55),
-      rgba(9, 9, 12, 0.9)
-    ),
-    linear-gradient(
-      0deg,
-      #09090c 0%,
-      transparent 65%
+      to bottom,
+      transparent 45%,
+      rgba(9, 9, 12, 0.35) 70%,
+      #09090c 100%
     );
 }
 
@@ -221,7 +271,8 @@
 
 .about-card-front {
   justify-content: flex-end;
-  background: #151116;
+  background: #09090c;
+  isolation: isolate;
 }
 
 .about-card-front img {
@@ -230,22 +281,55 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.7s ease;
+  opacity: 0.78;
+  filter: brightness(0.82) saturate(0.85);
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 65%,
+    transparent 100%
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 14%,
+    black 65%,
+    transparent 100%
+  );
+
+  transition:
+    transform 0.8s ease,
+    opacity 0.8s ease,
+    filter 0.8s ease;
 }
 
 .about-flip-card:hover .about-card-front img {
-  transform: scale(1.08);
+  opacity: 0.92;
+  filter: brightness(0.95) saturate(1);
+  transform: scale(1.07);
 }
 
 .about-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(5, 5, 8, 0.98) 0%,
-    rgba(5, 5, 8, 0.35) 70%,
-    rgba(5, 5, 8, 0.15) 100%
-  );
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(9, 9, 12, 0.12),
+      transparent 35%,
+      rgba(9, 9, 12, 0.5) 65%,
+      #09090c 100%
+    ),
+    linear-gradient(
+      120deg,
+      rgba(227, 27, 53, 0.08),
+      transparent 55%,
+      rgba(100, 133, 255, 0.1)
+    );
 }
 
 .about-card-number {
@@ -300,6 +384,7 @@
   padding: 35px 28px;
   text-align: center;
   transform: rotateY(180deg);
+
   background:
     radial-gradient(
       circle at top right,
@@ -311,6 +396,7 @@
       #211219,
       #100e15 70%
     );
+
   border: 1px solid rgba(100, 133, 255, 0.35);
   box-shadow: inset 0 0 35px rgba(227, 27, 53, 0.08);
 }
@@ -353,6 +439,7 @@
   position: relative;
   padding: 110px 25px;
   text-align: center;
+
   background:
     radial-gradient(
       ellipse at 20% 50%,
@@ -494,7 +581,9 @@
   }
 }
 
-/* Respect reduced-motion preferences */
+/* =========================
+   REDUCED MOTION
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
   .about-hero-content {
