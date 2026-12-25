@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { getEventContent } from "../data/eventContent";
 
 function EventDetails() {
   const { id } = useParams();
@@ -45,15 +46,19 @@ function EventDetails() {
     return <p>Loading event details...</p>;
   }
 
-  if (error) {
+  if (error || !event) {
     return (
       <section className="event-details-page">
         <h1>Oops!</h1>
-        <p>{error}</p>
-        <Link to="/">Back to Discover Events</Link>
+        <p>{error || "Event not found."}</p>
+        <Link to="/" className="back-link">
+          ← Back to Discover Events
+        </Link>
       </section>
     );
   }
+
+  const content = getEventContent(event.id);
 
   return (
     <section className="event-details-page">
@@ -62,15 +67,20 @@ function EventDetails() {
       </Link>
 
       <div className="event-details-content">
-        <span className="event-category">Community Event</span>
+        <span className="event-category">{content.category}</span>
 
-        <h1>{event.title}</h1>
+        <h1>{content.title}</h1>
 
-        <p>{event.body}</p>
+        <p>{content.description}</p>
 
         <div className="event-information">
-          <p><strong>Event ID:</strong> {event.id}</p>
-          <p><strong>Organizer ID:</strong> {event.userId}</p>
+          <p>
+            <strong>Event ID:</strong> {event.id}
+          </p>
+
+          <p>
+            <strong>Organizer ID:</strong> {event.userId}
+          </p>
         </div>
 
         <Link to="/create" className="event-link">

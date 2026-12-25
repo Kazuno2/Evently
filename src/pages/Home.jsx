@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
+import { getEventContent } from "../data/eventContent";
 
 function Home() {
   const [events, setEvents] = useState([]);
@@ -63,9 +64,15 @@ function Home() {
 
         {!isLoading && !error && events.length > 0 && (
           <div className="events-grid">
-            {events.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
+{events.map((event) => (
+  <EventCard
+    key={event.id}
+    event={{
+      ...event,
+      ...getEventContent(event.id),
+    }}
+  />
+))}
           </div>
         )}
       </div>
