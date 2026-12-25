@@ -1,0 +1,509 @@
+/* =========================
+   ABOUT PAGE
+========================= */
+
+.about-page {
+  width: 100%;
+  overflow: hidden;
+  color: var(--text);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.about-hero {
+  min-height: 570px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px;
+  background-image: url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2200&q=90");
+  background-size: cover;
+  background-position: center;
+}
+
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(9, 9, 12, 0.95),
+      rgba(9, 9, 12, 0.55),
+      rgba(9, 9, 12, 0.9)
+    ),
+    linear-gradient(
+      0deg,
+      #09090c 0%,
+      transparent 65%
+    );
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  animation: aboutReveal 1s ease both;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  color: #ff5266;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 22px;
+}
+
+.about-hero h1 {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.about-hero h1 span,
+.about-purpose h2 span,
+.about-closing h2 span {
+  background: linear-gradient(100deg, #ff5266, #6485ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-hero-content p {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  color: #d0c5cb;
+  font-size: 1.15rem;
+  line-height: 1.8;
+}
+
+.about-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 25px;
+  border: 1px solid rgba(255, 82, 102, 0.6);
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  background: rgba(227, 27, 53, 0.15);
+  transition: 0.3s ease;
+}
+
+.about-hero-button:hover {
+  background: #e31b35;
+  border-color: #e31b35;
+  box-shadow: 0 0 25px rgba(227, 27, 53, 0.35);
+  transform: translateY(-3px);
+}
+
+/* =========================
+   PURPOSE SECTION
+========================= */
+
+.about-purpose {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 30px;
+}
+
+.about-purpose-content {
+  max-width: 820px;
+  margin: 0 auto 90px;
+  text-align: center;
+}
+
+.about-purpose h2 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.12;
+  margin: 0 0 28px;
+}
+
+.about-heading-line {
+  width: 75px;
+  height: 3px;
+  margin: 0 auto 35px;
+  background: linear-gradient(90deg, #e31b35, #6485ff);
+  border-radius: 10px;
+}
+
+.about-purpose-text {
+  max-width: 760px;
+  margin: auto;
+}
+
+.about-purpose-text p {
+  color: #c7bbc1;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  margin-bottom: 19px;
+}
+
+/* =========================
+   GOALS HEADING
+========================= */
+
+.about-goals-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.about-goals-heading h3 {
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  margin: 0 0 12px;
+}
+
+.about-goals-heading p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+/* =========================
+   FLIP CARDS
+========================= */
+
+.about-goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.about-flip-card {
+  display: block;
+  width: 100%;
+  height: 390px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  perspective: 1200px;
+  text-align: left;
+  font-family: inherit;
+}
+
+.about-flip-card:focus-visible {
+  outline: 2px solid #6485ff;
+  outline-offset: 5px;
+  border-radius: 14px;
+}
+
+.about-flip-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.about-flip-card.is-flipped .about-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.about-card-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 82, 102, 0.22);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* CARD FRONT */
+
+.about-card-front {
+  justify-content: flex-end;
+  background: #151116;
+}
+
+.about-card-front img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.about-flip-card:hover .about-card-front img {
+  transform: scale(1.08);
+}
+
+.about-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 5, 8, 0.98) 0%,
+    rgba(5, 5, 8, 0.35) 70%,
+    rgba(5, 5, 8, 0.15) 100%
+  );
+}
+
+.about-card-number {
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: #ff8a98;
+}
+
+.about-card-front-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+
+.about-card-icon {
+  color: #ff5266;
+  font-size: 2rem;
+  margin-bottom: 12px;
+}
+
+.about-card-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 7px;
+}
+
+.about-card-subtitle {
+  color: #d4c9ce;
+  font-size: 1rem;
+}
+
+.about-card-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 30px;
+  color: #ff8291;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+/* CARD BACK */
+
+.about-card-back {
+  justify-content: center;
+  align-items: center;
+  padding: 35px 28px;
+  text-align: center;
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(
+      circle at top right,
+      rgba(100, 133, 255, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #211219,
+      #100e15 70%
+    );
+  border: 1px solid rgba(100, 133, 255, 0.35);
+  box-shadow: inset 0 0 35px rgba(227, 27, 53, 0.08);
+}
+
+.about-card-back .about-card-number {
+  color: #6485ff;
+}
+
+.about-card-back-icon {
+  color: #ff5266;
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.about-card-back-title {
+  font-size: 2rem;
+  margin-bottom: 18px;
+  background: linear-gradient(100deg, #ff5266, #6485ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.about-card-description {
+  color: #ded4da;
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.about-card-back .about-card-hint {
+  margin-top: 25px;
+  color: #8fa5ff;
+}
+
+/* =========================
+   CLOSING SECTION
+========================= */
+
+.about-closing {
+  position: relative;
+  padding: 110px 25px;
+  text-align: center;
+  background:
+    radial-gradient(
+      ellipse at 20% 50%,
+      rgba(227, 27, 53, 0.13),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(100, 133, 255, 0.12),
+      transparent 45%
+    );
+}
+
+.about-closing h2 {
+  font-size: clamp(2.3rem, 5vw, 3.8rem);
+  line-height: 1.15;
+  margin: 0 0 20px;
+}
+
+.about-closing p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.about-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 45px 20px 30px;
+  text-align: center;
+  background: #07070a;
+  border-top: 1px solid rgba(255, 82, 102, 0.2);
+}
+
+.about-footer-brand {
+  font-family: "Berkshire Swash", cursive;
+  font-size: 2.5rem;
+  background: linear-gradient(100deg, #ff5266, #6485ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 5px;
+}
+
+.about-footer p,
+.about-footer a {
+  color: #a99da4;
+  font-size: 0.9rem;
+}
+
+.about-footer a {
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.about-footer a:hover {
+  color: #ff5266;
+}
+
+.about-copyright {
+  color: #6e646b;
+  font-size: 0.8rem;
+  margin-top: 15px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes aboutReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 850px) {
+  .about-goals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-flip-card {
+    height: 370px;
+  }
+
+  .about-purpose {
+    padding: 75px 24px;
+  }
+}
+
+@media (max-width: 580px) {
+  .about-hero {
+    min-height: 480px;
+    padding: 80px 20px;
+  }
+
+  .about-hero h1 {
+    font-size: 2.7rem;
+  }
+
+  .about-purpose {
+    padding: 65px 20px;
+  }
+
+  .about-purpose-content {
+    margin-bottom: 65px;
+  }
+
+  .about-purpose-text p {
+    font-size: 1rem;
+  }
+
+  .about-goals-grid {
+    grid-template-columns: 1fr;
+    max-width: 390px;
+    margin: 0 auto;
+  }
+
+  .about-flip-card {
+    height: 380px;
+  }
+
+  .about-closing {
+    padding: 80px 20px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-content {
+    animation: none;
+  }
+
+  .about-flip-inner,
+  .about-card-front img,
+  .about-hero-button {
+    transition: none;
+  }
+}
