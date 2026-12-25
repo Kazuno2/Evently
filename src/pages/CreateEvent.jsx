@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import confetti from "canvas-confetti";
 
 function CreateEvent() {
   const navigate = useNavigate();
@@ -95,6 +96,34 @@ function CreateEvent() {
     return Object.keys(newErrors).length === 0;
   }
 
+  function celebrateEvent() {
+    confetti({
+      particleCount: 100,
+      spread: 75,
+      startVelocity: 35,
+      origin: { y: 0.65 },
+      colors: ["#E31B35", "#FF5266", "#6485FF", "#FFFFFF"],
+    });
+
+    setTimeout(() => {
+      confetti({
+        particleCount: 55,
+        spread: 110,
+        startVelocity: 25,
+        origin: { x: 0.2, y: 0.65 },
+        colors: ["#E31B35", "#FF5266", "#6485FF"],
+      });
+
+      confetti({
+        particleCount: 55,
+        spread: 110,
+        startVelocity: 25,
+        origin: { x: 0.8, y: 0.65 },
+        colors: ["#E31B35", "#FF5266", "#6485FF"],
+      });
+    }, 250);
+  }
+
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -116,13 +145,20 @@ function CreateEvent() {
         "evently-events",
         JSON.stringify([newEvent, ...savedEvents])
       );
-
-      navigate("/");
     } catch (error) {
       setErrors({
         form: "Unable to save your event. Please try again.",
       });
+      return;
     }
+
+    // Celebrate only after the event has been saved successfully.
+    celebrateEvent();
+
+    // Give the celebration a moment before returning home.
+    setTimeout(() => {
+      navigate("/");
+    }, 1500);
   }
 
   return (

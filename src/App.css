@@ -1279,3 +1279,112 @@
     opacity: .76;
   }
 }
+
+
+/* =========================
+   EVENTLY CREATE BUTTON GLITCH
+========================= */
+
+.create-button {
+  position: relative;
+  isolation: isolate;
+  animation: eventlyGlitch 5s infinite;
+  will-change: transform;
+}
+
+.create-button::before,
+.create-button::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.create-button::before {
+  border: 1px solid #6485ff;
+  animation: eventlyBlueGlitch 5s infinite;
+}
+
+.create-button::after {
+  border: 1px solid #ff5266;
+  animation: eventlyRedGlitch 5s infinite;
+}
+
+@keyframes eventlyGlitch {
+  0%, 91%, 94%, 97%, 100% {
+    transform: translate(0, 0);
+  }
+
+  92% {
+    transform: translate(-1px, 1px);
+  }
+
+  93% {
+    transform: translate(2px, -1px);
+  }
+
+  95% {
+    transform: translate(-2px, 0);
+  }
+
+  96% {
+    transform: translate(1px, 1px);
+  }
+}
+
+@keyframes eventlyBlueGlitch {
+  0%, 91%, 94%, 97%, 100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+
+  92%, 95% {
+    opacity: 0.8;
+    transform: translate(3px, -2px);
+  }
+
+  93%, 96% {
+    opacity: 0;
+  }
+}
+
+@keyframes eventlyRedGlitch {
+  0%, 91%, 94%, 97%, 100% {
+    opacity: 0;
+    transform: translate(0);
+  }
+
+  92%, 95% {
+    opacity: 0.8;
+    transform: translate(-3px, 2px);
+  }
+
+  93%, 96% {
+    opacity: 0;
+  }
+}
+
+.create-button:hover {
+  animation: none;
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 12px rgba(227, 27, 53, 0.55),
+    0 0 24px rgba(100, 133, 255, 0.25);
+}
+
+.create-button:hover::before,
+.create-button:hover::after {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .create-button,
+  .create-button::before,
+  .create-button::after {
+    animation: none;
+  }
+}
