@@ -3,6 +3,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import MainLayout from "./layouts/MainLayout";
 
+import "./App.css";
+
 import Home from "./pages/Home";
 import EventDetails from "./pages/EventDetails";
 import CreateEvent from "./pages/CreateEvent";
