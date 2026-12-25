@@ -1,24 +1,23 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
 
 
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: "Times New Roman", Times, serif;
 
-  /* Evently — Rose & Berry */
-  --bg: #180F19;
-  --surface: #241722;
-  --surface-light: #33202E;
+  --bg: #09090C;
+  --surface: #151116;
+  --surface-light: #211820;
 
-  --text: #FFF5F7;
-  --muted: #C2AAB5;
+  --text: #F8F0F2;
+  --muted: #B9AEB2;
 
-  --accent: #E9AFC3;
-  --accent-hover: #F5D5E0;
-  --accent-strong: #B66A91;
+  --accent: #E31B35;
+  --accent-hover: #FF5266;
+  --accent-strong: #FF263F;
 
-  --border: #493040;
-  --danger: #F07886;
+  --border: #38232B;
+  --danger: #FF5266;
 
   --radius: 14px;
 
@@ -105,4 +104,81 @@ img {
 ::selection {
   color: #100d18;
   background: var(--accent);
+}
+
+/* EVENTLY ATMOSPHERE */
+
+body {
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Soft red and blue ambient glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(227, 27, 53, 0.16),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 65%,
+      rgba(49, 88, 217, 0.13),
+      transparent 35%
+    );
+
+  animation: ambientGlow 12s ease-in-out infinite alternate;
+}
+
+/* Floating sparkles */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    radial-gradient(circle, #ffffff 1px, transparent 1.5px),
+    radial-gradient(circle, #FF5266 1px, transparent 1.5px),
+    radial-gradient(circle, #6485FF 1px, transparent 1.5px);
+
+  background-size: 110px 110px, 170px 170px, 230px 230px;
+  background-position: 0 0, 45px 65px, 100px 20px;
+
+  opacity: 0.28;
+  animation: sparkleDrift 24s linear infinite;
+}
+
+@keyframes ambientGlow {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes sparkleDrift {
+  from {
+    background-position: 0 0, 45px 65px, 100px 20px;
+  }
+
+  to {
+    background-position: 110px 220px, 215px 235px, 330px 250px;
+  }
 }

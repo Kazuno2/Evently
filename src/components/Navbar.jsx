@@ -5,7 +5,7 @@ function Navbar() {
   return (
     <nav className="navbar">
       <NavLink to="/" className="logo">
-        Evently<span>.</span>
+        𝓔𝓿𝓮𝓷𝓽𝓵𝔂<span>.</span>
       </NavLink>
 
       <div className="nav-links">
