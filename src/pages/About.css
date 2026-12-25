@@ -1,101 +1,116 @@
 
-/* =========================
-   ABOUT PAGE
-========================= */
+/* =========================================
+   EVENTLY — ABOUT PAGE
+========================================= */
 
 .about-page {
   width: 100%;
   overflow: hidden;
   color: var(--text);
   background: #09090c;
+  font-family: "Times New Roman", Times, serif;
 }
 
-/* =========================
-   HERO
-========================= */
+.about-page *,
+.about-page *::before,
+.about-page *::after {
+  box-sizing: border-box;
+}
+
+.about-page .about-footer-brand {
+  font-family: "Berkshire Swash", cursive;
+}
+
+/* =========================================
+   HERO — CINEMATIC IMAGE
+========================================= */
 
 .about-hero {
-  min-height: 620px;
   position: relative;
+  isolation: isolate;
+  min-height: 680px;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
   padding: 100px 24px;
-  isolation: isolate;
   overflow: hidden;
-
-  background-image:
-    linear-gradient(
-      to bottom,
-      #09090c 0%,
-      rgba(9, 9, 12, 0.35) 18%,
-      rgba(9, 9, 12, 0.28) 45%,
-      rgba(9, 9, 12, 0.72) 75%,
-      #09090c 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(9, 9, 12, 0.65),
-      transparent 30%,
-      transparent 70%,
-      rgba(9, 9, 12, 0.65)
-    ),
-    url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2200&q=90");
-
-  background-size: cover;
-  background-position: center;
+  text-align: center;
+  background: #09090c;
 }
 
-/* Soft atmospheric glow around the photograph */
+/* Independent photograph layer */
+.about-hero-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+
+  background-image: url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=2200&q=90");
+  background-size: cover;
+  background-position: center 48%;
+  background-repeat: no-repeat;
+
+  opacity: 0.85;
+  filter: brightness(0.75) saturate(0.8);
+
+  /* Dissolve all four edges instead of showing a rectangle */
+  -webkit-mask-image: radial-gradient(
+    ellipse 72% 68% at 50% 45%,
+    #000 30%,
+    rgba(0, 0, 0, 0.85) 58%,
+    transparent 100%
+  );
+
+  mask-image: radial-gradient(
+    ellipse 72% 68% at 50% 45%,
+    #000 30%,
+    rgba(0, 0, 0, 0.85) 58%,
+    transparent 100%
+  );
+}
+
+/* Red and blue atmosphere */
 .about-hero::before {
   content: "";
   position: absolute;
-  inset: 0;
   z-index: -1;
+  inset: 0;
   pointer-events: none;
 
   background:
     radial-gradient(
-      ellipse at center,
-      transparent 5%,
-      rgba(9, 9, 12, 0.18) 55%,
-      rgba(9, 9, 12, 0.65) 100%
+      ellipse at 12% 45%,
+      rgba(227, 27, 53, 0.2),
+      transparent 48%
     ),
     radial-gradient(
-      ellipse at 18% 45%,
-      rgba(227, 27, 53, 0.16),
-      transparent 55%
-    ),
-    radial-gradient(
-      ellipse at 82% 45%,
-      rgba(100, 133, 255, 0.15),
-      transparent 55%
+      ellipse at 88% 45%,
+      rgba(100, 133, 255, 0.2),
+      transparent 48%
     );
-
-  backdrop-filter: saturate(65%);
 }
 
-/* Extra fading at the lower edge */
+/* Black fade at top and bottom */
 .about-hero-overlay {
   position: absolute;
-  inset: 0;
   z-index: 0;
+  inset: 0;
   pointer-events: none;
 
-  background:
-    linear-gradient(
-      to bottom,
-      transparent 45%,
-      rgba(9, 9, 12, 0.35) 70%,
-      #09090c 100%
-    );
+  background: linear-gradient(
+    to bottom,
+    #09090c 0%,
+    rgba(9, 9, 12, 0.25) 17%,
+    transparent 38%,
+    rgba(9, 9, 12, 0.25) 58%,
+    rgba(9, 9, 12, 0.8) 82%,
+    #09090c 100%
+  );
 }
 
 .about-hero-content {
   position: relative;
   z-index: 1;
-  max-width: 850px;
+  max-width: 900px;
   animation: aboutReveal 1s ease both;
 }
 
@@ -109,9 +124,14 @@
 }
 
 .about-hero h1 {
+  font-family: "Times New Roman", Times, serif;
   font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 700;
   line-height: 1.08;
-  margin-bottom: 25px;
+  letter-spacing: -1.5px;
+  margin: 0 0 25px;
+  color: #fff;
+  text-shadow: 0 3px 25px rgba(0, 0, 0, 0.55);
 }
 
 .about-hero h1 span,
@@ -126,9 +146,10 @@
 .about-hero-content p {
   max-width: 600px;
   margin: 0 auto 32px;
-  color: #d0c5cb;
+  color: #e0d5db;
   font-size: 1.15rem;
   line-height: 1.8;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
 }
 
 .about-hero-button {
@@ -140,7 +161,7 @@
   border-radius: 6px;
   color: white;
   text-decoration: none;
-  background: rgba(227, 27, 53, 0.15);
+  background: rgba(227, 27, 53, 0.18);
   transition: 0.3s ease;
 }
 
@@ -151,14 +172,17 @@
   transform: translateY(-3px);
 }
 
-/* =========================
+/* =========================================
    PURPOSE SECTION
-========================= */
+========================================= */
 
 .about-purpose {
+  position: relative;
+  z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
   padding: 100px 30px;
+  background: #09090c;
 }
 
 .about-purpose-content {
@@ -193,9 +217,9 @@
   margin-bottom: 19px;
 }
 
-/* =========================
+/* =========================================
    GOALS HEADING
-========================= */
+========================================= */
 
 .about-goals-heading {
   text-align: center;
@@ -212,9 +236,9 @@
   font-size: 1rem;
 }
 
-/* =========================
+/* =========================================
    FLIP CARDS
-========================= */
+========================================= */
 
 .about-goals-grid {
   display: grid;
@@ -315,7 +339,6 @@
 .about-card-overlay {
   position: absolute;
   inset: 0;
-
   background:
     linear-gradient(
       to bottom,
@@ -391,11 +414,7 @@
       rgba(100, 133, 255, 0.18),
       transparent 45%
     ),
-    linear-gradient(
-      145deg,
-      #211219,
-      #100e15 70%
-    );
+    linear-gradient(145deg, #211219, #100e15 70%);
 
   border: 1px solid rgba(100, 133, 255, 0.35);
   box-shadow: inset 0 0 35px rgba(227, 27, 53, 0.08);
@@ -431,9 +450,9 @@
   color: #8fa5ff;
 }
 
-/* =========================
+/* =========================================
    CLOSING SECTION
-========================= */
+========================================= */
 
 .about-closing {
   position: relative;
@@ -464,9 +483,9 @@
   margin-bottom: 30px;
 }
 
-/* =========================
+/* =========================================
    FOOTER
-========================= */
+========================================= */
 
 .about-footer {
   display: flex;
@@ -510,9 +529,9 @@
   margin-top: 15px;
 }
 
-/* =========================
-   ANIMATION
-========================= */
+/* =========================================
+   ANIMATIONS
+========================================= */
 
 @keyframes aboutReveal {
   from {
@@ -526,9 +545,9 @@
   }
 }
 
-/* =========================
+/* =========================================
    RESPONSIVE DESIGN
-========================= */
+========================================= */
 
 @media (max-width: 850px) {
   .about-goals-grid {
@@ -546,12 +565,22 @@
 
 @media (max-width: 580px) {
   .about-hero {
-    min-height: 480px;
+    min-height: 540px;
     padding: 80px 20px;
+  }
+
+  .about-hero-image {
+    background-position: center;
+    opacity: 0.72;
   }
 
   .about-hero h1 {
     font-size: 2.7rem;
+    letter-spacing: -0.5px;
+  }
+
+  .about-hero-content p {
+    font-size: 1rem;
   }
 
   .about-purpose {
@@ -581,9 +610,9 @@
   }
 }
 
-/* =========================
+/* =========================================
    REDUCED MOTION
-========================= */
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .about-hero-content {

@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./About.css";
 
@@ -40,22 +41,24 @@ const goals = [
 function About() {
   const [flippedCards, setFlippedCards] = useState([]);
 
-  const toggleCard = (id) => {
+  function toggleCard(id) {
     setFlippedCards((current) =>
       current.includes(id)
         ? current.filter((cardId) => cardId !== id)
         : [...current, id]
     );
-  };
+  }
 
   return (
     <main className="about-page">
-      {/* HERO SECTION */}
       <section className="about-hero">
-        <div className="about-hero-overlay"></div>
+        <div className="about-hero-image" aria-hidden="true" />
+        <div className="about-hero-overlay" />
 
         <div className="about-hero-content">
-          <span className="about-eyebrow">THE STORY BEHIND EVENTLY</span>
+          <span className="about-eyebrow">
+            THE STORY BEHIND EVENTLY
+          </span>
 
           <h1>
             More than events.
@@ -74,7 +77,6 @@ function About() {
         </div>
       </section>
 
-      {/* WHY EVENTLY EXISTS */}
       <section className="about-purpose" id="our-purpose">
         <div className="about-purpose-content">
           <span className="about-eyebrow">WHY EVENTLY EXISTS</span>
@@ -85,7 +87,7 @@ function About() {
             <span>starts somewhere.</span>
           </h2>
 
-          <div className="about-heading-line"></div>
+          <div className="about-heading-line" />
 
           <div className="about-purpose-text">
             <p>
@@ -108,7 +110,6 @@ function About() {
           </div>
         </div>
 
-        {/* FLIP CARDS */}
         <div className="about-goals">
           <div className="about-goals-heading">
             <span className="about-eyebrow">WHAT WE BELIEVE IN</span>
@@ -136,11 +137,10 @@ function About() {
                   }`}
                 >
                   <span className="about-flip-inner">
-                    {/* FRONT */}
                     <span className="about-card-face about-card-front">
                       <img src={goal.image} alt="" />
 
-                      <span className="about-card-overlay"></span>
+                      <span className="about-card-overlay" />
 
                       <span className="about-card-number">
                         {goal.number}
@@ -165,7 +165,6 @@ function About() {
                       </span>
                     </span>
 
-                    {/* BACK */}
                     <span className="about-card-face about-card-back">
                       <span className="about-card-number">
                         {goal.number}
@@ -195,9 +194,10 @@ function About() {
         </div>
       </section>
 
-      {/* CLOSING SECTION */}
       <section className="about-closing">
-        <span className="about-eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</span>
+        <span className="about-eyebrow">
+          YOUR NEXT EXPERIENCE STARTS HERE
+        </span>
 
         <h2>
           There's always something
@@ -214,12 +214,10 @@ function About() {
         </a>
       </section>
 
-      {/* FOOTER */}
       <footer className="about-footer">
         <div className="about-footer-brand">Evently.</div>
 
         <p>Designed and developed by Rezan Shemsedin.</p>
-
         <p>Produced: 25 December 2026</p>
 
         <a href="mailto:kazunokaisen@gmail.com">
