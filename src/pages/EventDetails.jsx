@@ -17,6 +17,19 @@ function EventDetails() {
         setError("");
         setEvent(null);
 
+        const savedEvents = JSON.parse(
+          localStorage.getItem("evently-events") || "[]"
+        );
+
+        const localEvent = savedEvents.find(
+          (item) => String(item.id) === id
+        );
+
+        if (localEvent) {
+          setEvent(localEvent);
+          return;
+        }
+
         const response = await fetch(
           `https://jsonplaceholder.typicode.com/posts/${id}`
         );
@@ -58,7 +71,9 @@ function EventDetails() {
     );
   }
 
-  const content = getEventContent(event.id);
+  const content = event.isLocal
+    ? event
+    : getEventContent(event.id);
 
   return (
     <section className="event-details-page">
@@ -67,6 +82,14 @@ function EventDetails() {
       </Link>
 
       <div className="event-details-content">
+        {event.image && (
+          <img
+            src={event.image}
+            alt={content.title}
+            className="event-detail-image"
+          />
+        )}
+
         <span className="event-category">{content.category}</span>
 
         <h1>{content.title}</h1>
@@ -74,12 +97,19 @@ function EventDetails() {
         <p>{content.description}</p>
 
         <div className="event-information">
-          <p>
-            <strong>Event ID:</strong> {event.id}
-          </p>
+          {event.date && (
+            <p><strong>Date:</strong> {event.date}</p>
+          )}
+
+          {event.location && (
+            <p><strong>Location:</strong> {event.location}</p>
+          )}
+
+          <p><strong>Event ID:</strong> {event.id}</p>
 
           <p>
-            <strong>Organizer ID:</strong> {event.userId}
+            <strong>Organizer:</strong>{" "}
+            {event.isLocal ? "You" : event.userId}
           </p>
         </div>
 

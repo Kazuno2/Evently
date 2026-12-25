@@ -10,9 +10,14 @@ function Home() {
 
   useEffect(() => {
     async function fetchEvents() {
+      let savedEvents = [];
+
       try {
-        setIsLoading(true);
-        setError("");
+        savedEvents = JSON.parse(
+          localStorage.getItem("evently-events") || "[]"
+        );
+
+        setEvents(savedEvents);
 
         const response = await fetch(
           "https://jsonplaceholder.typicode.com/posts?_limit=8"
@@ -23,9 +28,17 @@ function Home() {
         }
 
         const data = await response.json();
-        setEvents(data);
+
+        const apiEvents = data.map((event) => ({
+          ...event,
+          ...getEventContent(event.id),
+        }));
+
+        setEvents([...savedEvents, ...apiEvents]);
       } catch (err) {
-        setError(err.message);
+        if (savedEvents.length === 0) {
+          setError(err.message);
+        }
       } finally {
         setIsLoading(false);
       }
@@ -64,15 +77,9 @@ function Home() {
 
         {!isLoading && !error && events.length > 0 && (
           <div className="events-grid">
-{events.map((event) => (
-  <EventCard
-    key={event.id}
-    event={{
-      ...event,
-      ...getEventContent(event.id),
-    }}
-  />
-))}
+            {events.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
           </div>
         )}
       </div>
