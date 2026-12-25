@@ -1,30 +1,23 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap');
 
 :root {
   font-family: "Times New Roman", Times, serif;
+  color: #F8F0F2;
+  background: #09090C;
 
   --bg: #09090C;
   --surface: #151116;
   --surface-light: #211820;
-
   --text: #F8F0F2;
   --muted: #B9AEB2;
-
   --accent: #E31B35;
   --accent-hover: #FF5266;
   --accent-strong: #FF263F;
-
+  --blue-glow: #6485FF;
   --border: #38232B;
   --danger: #FF5266;
-
   --radius: 14px;
-
-  color: var(--text);
-  background: var(--bg);
 }
-
 
 * {
   box-sizing: border-box;
@@ -33,13 +26,18 @@
 html {
   min-width: 320px;
   scroll-behavior: smooth;
+  scroll-padding-top: 30px;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: hidden;
   background: var(--bg);
+  color: var(--text);
+  font-family: "Times New Roman", Times, serif;
+  isolation: isolate;
 }
 
 body,
@@ -47,7 +45,7 @@ button,
 input,
 textarea,
 select {
-  font-family: 'DM Sans', sans-serif;
+  font-family: "Times New Roman", Times, serif;
 }
 
 button,
@@ -75,9 +73,9 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: 'Outfit', sans-serif;
   color: var(--text);
-  line-height: 1.2;
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.15;
 }
 
 h1,
@@ -97,6 +95,8 @@ img {
 }
 
 #root {
+  position: relative;
+  z-index: 1;
   width: 100%;
   min-height: 100vh;
 }
@@ -106,79 +106,59 @@ img {
   background: var(--accent);
 }
 
-/* EVENTLY ATMOSPHERE */
+/* EVENTLY'S LIVING BACKGROUND
+   Red and blue light slowly breathes behind the content.
+   Tiny stars drift at different speeds to create depth. */
 
-body {
-  background: var(--bg);
-  overflow-x: hidden;
-}
-
-#root {
-  position: relative;
-  z-index: 1;
-}
-
-/* Soft red and blue ambient glow */
 body::before {
   content: "";
   position: fixed;
-  inset: -20%;
+  inset: -24%;
   z-index: 0;
   pointer-events: none;
-
   background:
-    radial-gradient(
-      circle at 15% 25%,
-      rgba(227, 27, 53, 0.16),
-      transparent 35%
-    ),
-    radial-gradient(
-      circle at 85% 65%,
-      rgba(49, 88, 217, 0.13),
-      transparent 35%
-    );
-
-  animation: ambientGlow 12s ease-in-out infinite alternate;
+    radial-gradient(ellipse at 12% 18%, rgba(227, 27, 53, 0.20), transparent 34%),
+    radial-gradient(ellipse at 88% 62%, rgba(49, 88, 217, 0.17), transparent 36%),
+    radial-gradient(ellipse at 48% 100%, rgba(227, 27, 53, 0.07), transparent 38%);
+  filter: blur(8px);
+  animation: ambientGlow 14s ease-in-out infinite alternate;
 }
 
-/* Floating sparkles */
 body::after {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-
   background-image:
-    radial-gradient(circle, #ffffff 1px, transparent 1.5px),
-    radial-gradient(circle, #FF5266 1px, transparent 1.5px),
-    radial-gradient(circle, #6485FF 1px, transparent 1.5px);
-
-  background-size: 110px 110px, 170px 170px, 230px 230px;
-  background-position: 0 0, 45px 65px, 100px 20px;
-
-  opacity: 0.28;
-  animation: sparkleDrift 24s linear infinite;
+    radial-gradient(circle, rgba(255,255,255,.85) 0.8px, transparent 1.6px),
+    radial-gradient(circle, rgba(255,82,102,.9) 1px, transparent 1.8px),
+    radial-gradient(circle, rgba(100,133,255,.9) 1px, transparent 1.8px);
+  background-size: 125px 125px, 185px 185px, 245px 245px;
+  background-position: 0 0, 48px 72px, 112px 28px;
+  opacity: .30;
+  animation: sparkleDrift 32s linear infinite, sparkleTwinkle 5s ease-in-out infinite alternate;
 }
 
 @keyframes ambientGlow {
-  from {
-    opacity: 0.55;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1.08);
-  }
+  0% { opacity: .55; transform: scale(1) translate3d(-1%, 0, 0); }
+  100% { opacity: 1; transform: scale(1.08) translate3d(1%, 1%, 0); }
 }
 
 @keyframes sparkleDrift {
-  from {
-    background-position: 0 0, 45px 65px, 100px 20px;
-  }
+  from { background-position: 0 0, 48px 72px, 112px 28px; }
+  to { background-position: 125px 250px, 233px 257px, 357px 273px; }
+}
 
-  to {
-    background-position: 110px 220px, 215px 235px, 330px 250px;
+@keyframes sparkleTwinkle {
+  from { opacity: .18; }
+  to { opacity: .36; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before,
+  body::after {
+    animation: none;
   }
 }

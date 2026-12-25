@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import EventCard from "../components/EventCard";
 import { getEventContent } from "../data/eventContent";
@@ -49,20 +48,44 @@ function Home() {
 
   return (
     <section className="home-page">
-      <div className="hero-section">
-        <span className="hero-tag">DISCOVER SOMETHING NEW</span>
-        <h1>Find experiences worth remembering.</h1>
-        <p>
-          Discover events, explore new experiences, and make
-          unforgettable memories with Evently.
-        </p>
-      </div>
+      <section className="hero-section" aria-labelledby="hero-title">
+        <img
+          className="hero-image"
+          src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=2200&q=90"
+          alt="A live music event illuminated by dramatic stage lights"
+        />
 
-      <div className="events-section">
+        <div className="hero-overlay" aria-hidden="true" />
+
+        <div className="hero-content">
+          <span className="hero-tag">DISCOVER SOMETHING NEW</span>
+
+          <h1 id="hero-title">
+            Find experiences worth{" "}
+            <span className="gradient-word">remembering.</span>
+          </h1>
+
+          <p>
+            Discover events, explore new experiences, and make
+            unforgettable memories with Evently.
+          </p>
+
+          <a className="hero-cta" href="#events">
+            Explore experiences <span aria-hidden="true">↘</span>
+          </a>
+        </div>
+
+        <a className="hero-scroll-cue" href="#events" aria-label="Scroll to explore events">
+          <span className="scroll-line" />
+          <span>SCROLL TO EXPLORE</span>
+        </a>
+      </section>
+
+      <div className="events-section" id="events">
         <div className="section-heading">
           <div>
-            <span className="section-label">EXPLORE</span>
-            <h2>Discover Events</h2>
+            <span className="section-label">YOUR NEXT STORY STARTS HERE</span>
+            <h2>Explore events</h2>
           </div>
           <p>Find your next experience.</p>
         </div>

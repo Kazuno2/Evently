@@ -1,11 +1,10 @@
-
 import { NavLink } from "react-router-dom";
 
 function Navbar() {
   return (
     <nav className="navbar">
-      <NavLink to="/" className="logo">
-        𝓔𝓿𝓮𝓷𝓽𝓵𝔂<span>.</span>
+      <NavLink to="/" className="logo" aria-label="Evently home">
+        Evently<span>.</span>
       </NavLink>
 
       <div className="nav-links">
@@ -16,7 +15,7 @@ function Navbar() {
             isActive ? "nav-link active" : "nav-link"
           }
         >
-          Discover
+          Explore
         </NavLink>
 
         <NavLink
